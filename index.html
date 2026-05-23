@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Get in Touch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #f5f3ee;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+
+    .cf-wrap {
+      max-width: 720px;
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid #e2e0d8;
+      border-radius: 16px;
+      padding: 2.5rem 2.75rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cf-accent-bar {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #D85A30, #EF9F27);
+      border-radius: 16px 16px 0 0;
+    }
+
+    .cf-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #1a1a18;
+      margin-bottom: 0.4rem;
+    }
+
+    .cf-divider {
+      width: 48px;
+      height: 3px;
+      background: #D85A30;
+      border-radius: 2px;
+      margin-bottom: 1rem;
+    }
+
+    .cf-subtitle {
+      font-size: 14px;
+      color: #6b6a64;
+      margin-bottom: 2rem;
+    }
+
+    .cf-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 560px) {
+      .cf-row { grid-template-columns: 1fr; }
+      .cf-wrap { padding: 2rem 1.25rem; }
+    }
+
+    .cf-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cf-group.full { grid-column: 1 / -1; }
+
+    .cf-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #6b6a64;
+    }
+
+    .cf-input,
+    .cf-textarea,
+    .cf-select {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      background: #f9f8f5;
+      color: #1a1a18;
+      border: 1px solid #d3d1c7;
+      border-radius: 8px;
+      padding: 10px 14px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+      width: 100%;
+    }
+
+    .cf-input:focus,
+    .cf-textarea:focus,
+    .cf-select:focus {
+      border-color: #D85A30;
+      box-shadow: 0 0 0 3px rgba(216, 90, 48, 0.12);
+      background: #fff;
+    }
+
+    .cf-input.error,
+    .cf-textarea.error,
+    .cf-select.error {
+      border-color: #e24b4a;
+    }
+
+    .cf-textarea {
+      resize: vertical;
+      min-height: 130px;
+    }
+
+    .cf-select {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b6a64' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 36px;
+    }
+
+    .cf-error-msg {
+      font-size: 12px;
+      color: #e24b4a;
+      margin-top: 2px;
+      display: none;
+    }
+
+    .cf-error-msg.show { display: block; }
+
+    .cf-phone-row {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 8px;
+    }
+
+    .cf-char-count {
+      font-size: 12px;
+      color: #888780;
+      text-align: right;
+      margin-top: 4px;
+    }
+
+    .cf-submit {
+      width: 100%;
+      padding: 13px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      background: #D85A30;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.2s, transform 0.1s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .cf-submit:hover { background: #993C1D; }
+    .cf-submit:active { transform: scale(0.99); }
+    .cf-submit:disabled { background: #b4b2a9; cursor: not-allowed; }
+
+    .cf-success {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      background: #eaf3de;
+      border: 1px solid #97c459;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-top: 16px;
+      font-size: 14px;
+      color: #3b6d11;
+    }
+
+    .cf-success.show { display: flex; }
+
+    .cf-spinner {
+      width: 18px;
+      height: 18px;
+      border: 2px solid rgba(255,255,255,0.4);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: none;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .cf-footer {
+      margin-top: 1.25rem;
+      font-size: 12px;
+      color: #888780;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cf-wrap">
+    <div class="cf-accent-bar"></div>
+
+    <h1 class="cf-title">Get in Touch</h1>
+    <div class="cf-divider"></div>
+    <p class="cf-subtitle">Fill out the form below and we'll get back to you within 24 hours.</p>
+
+    <div class="cf-row">
+      <div class="cf-group">
+        <label class="cf-label" for="cf-first">First name</label>
+        <input class="cf-input" id="cf-first" type="text" placeholder="Jane" />
+        <span class="cf-error-msg" id="err-first">Please enter your first name.</span>
+      </div>
+      <div class="cf-group">
+        <label class="cf-label" for="cf-last">Last name</label>
+        <input class="cf-input" id="cf-last" type="text" placeholder="Doe" />
+        <span class="cf-error-msg" id="err-last">Please enter your last name.</span>
+      </div>
+    </div>
+
+    <div class="cf-row">
+      <div class="cf-group">
+        <label class="cf-label" for="cf-email">Email address</label>
+        <input class="cf-input" id="cf-email" type="email" placeholder="jane@company.com" />
+        <span class="cf-error-msg" id="err-email">Please enter a valid email address.</span>
+      </div>
+      <div class="cf-group">
+        <label class="cf-label" for="cf-company">Company name</label>
+        <input class="cf-input" id="cf-company" type="text" placeholder="Acme Inc." />
+      </div>
+    </div>
+
+    <div class="cf-row">
+      <div class="cf-group">
+        <label class="cf-label" for="cf-phone">Phone number</label>
+        <div class="cf-phone-row">
+          <select class="cf-select" id="cf-dial">
+            <option value="+254">🇰🇪 +254</option>
+            <option value="+1">🇺🇸 +1</option>
+            <option value="+44">🇬🇧 +44</option>
+            <option value="+91">🇮🇳 +91</option>
+            <option value="+27">🇿🇦 +27</option>
+            <option value="+234">🇳🇬 +234</option>
+          </select>
+          <input class="cf-input" id="cf-phone" type="tel" placeholder="712 345 678" />
+        </div>
+      </div>
+      <div class="cf-group">
+        <label class="cf-label" for="cf-subject">Subject</label>
+        <select class="cf-select" id="cf-subject">
+          <option value="">Select a topic…</option>
+          <option value="general">General enquiry</option>
+          <option value="support">Technical support</option>
+          <option value="sales">Sales &amp; pricing</option>
+          <option value="partnership">Partnership</option>
+          <option value="other">Other</option>
+        </select>
+        <span class="cf-error-msg" id="err-subject">Please select a subject.</span>
+      </div>
+    </div>
+
+    <div class="cf-row">
+      <div class="cf-group full">
+        <label class="cf-label" for="cf-msg">Message</label>
+        <textarea
+          class="cf-input cf-textarea"
+          id="cf-msg"
+          placeholder="Tell us about your project or inquiry…"
+          maxlength="500"
+          oninput="document.getElementById('cf-char').textContent = this.value.length + ' / 500'"
+        ></textarea>
+        <div class="cf-char-count"><span id="cf-char">0</span> / 500</div>
+        <span class="cf-error-msg" id="err-msg">Please enter a message (at least 10 characters).</span>
+      </div>
+    </div>
+
+    <button class="cf-submit" id="cf-btn" onclick="submitForm()">
+      <span id="btn-label">
+        <i class="ti ti-send" aria-hidden="true"></i> Send Message
+      </span>
+      <span class="cf-spinner" id="cf-spinner"></span>
+    </button>
+
+    <div class="cf-success" id="cf-success">
+      <i class="ti ti-circle-check" style="font-size:20px; flex-shrink:0;" aria-hidden="true"></i>
+      <span>Thank you! Your message has been saved successfully. We'll be in touch shortly.</span>
+    </div>
+
+    <p class="cf-footer">
+      <i class="ti ti-lock" style="font-size:13px; vertical-align:-1px;" aria-hidden="true"></i>
+      Your information is kept private and never shared with third parties.
+    </p>
+  </div>
+
+  <script>
+    function validate() {
+      let valid = true;
+      const fields = [
+        { id: 'cf-first',   err: 'err-first',   check: v => v.trim().length > 0 },
+        { id: 'cf-last',    err: 'err-last',     check: v => v.trim().length > 0 },
+        { id: 'cf-email',   err: 'err-email',    check: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) },
+        { id: 'cf-subject', err: 'err-subject',  check: v => v !== '' },
+        { id: 'cf-msg',     err: 'err-msg',      check: v => v.trim().length > 10 },
+      ];
+
+      fields.forEach(({ id, err, check }) => {
+        const el = document.getElementById(id);
+        const errEl = document.getElementById(err);
+        const ok = check(el.value);
+        el.classList.toggle('error', !ok);
+        errEl.classList.toggle('show', !ok);
+        if (!ok) valid = false;
+      });
+
+      return valid;
+    }
+
+    function submitForm() {
+      if (!validate()) return;
+
+      const btn     = document.getElementById('cf-btn');
+      const label   = document.getElementById('btn-label');
+      const spinner = document.getElementById('cf-spinner');
+
+      btn.disabled          = true;
+      label.style.display   = 'none';
+      spinner.style.display = 'block';
+
+      // Simulate a network request (replace with your real fetch/XHR call)
+      setTimeout(() => {
+        spinner.style.display = 'none';
+        btn.style.display     = 'none';
+        document.getElementById('cf-success').classList.add('show');
+
+        // Reset fields
+        ['cf-first','cf-last','cf-email','cf-company','cf-phone','cf-msg'].forEach(id => {
+          document.getElementById(id).value = '';
+        });
+        document.getElementById('cf-subject').value = '';
+        document.getElementById('cf-char').textContent = '0';
+      }, 1400);
+    }
+  </script>
+
+</body>
+</html>
